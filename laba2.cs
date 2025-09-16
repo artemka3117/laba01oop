@@ -28,7 +28,7 @@ namespace SimpleProgram
             {
                 Console.WriteLine("Ви вже дорослі!");
             }
-            
+            //прикольчик
             Console.WriteLine("\nНатисніть будь-яку клавішу для завершення...");
             Console.ReadKey();
         }
