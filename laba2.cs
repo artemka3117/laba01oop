@@ -3,7 +3,7 @@ using System;
 class Slovo
 {
 	public string Text { get; set; }
-
+//чебурек
 	public Slovo(string text)
 	{
 		Text = text;
