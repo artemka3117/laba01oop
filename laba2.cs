@@ -1,36 +1,35 @@
 using System;
 
-namespace SimpleProgram
+class Slovo
 {
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Ласкаво просимо до простої програми!");
-            
-            // Запитуємо ім'я користувача
-            Console.Write("Введіть ваше ім'я: ");
-            string name = Console.ReadLine();
-            
-            // Запитуємо вік
-            Console.Write("Введіть ваш вік: ");
-            int age = Convert.ToInt32(Console.ReadLine());
-            
-            // Виводимо привітання та інформацію
-            Console.WriteLine($"\nПривіт, {name}!");
-            Console.WriteLine($"Вам {age} років.");
-            
-            if (age < 18)
-            {
-                Console.WriteLine("Ви ще молоді!");
-            }
-            else
-            {
-                Console.WriteLine("Ви вже дорослі!");
-            }
-            //прикольчик
-            Console.WriteLine("\nНатисніть будь-яку клавішу для завершення...");
-            Console.ReadKey();
-        }
-    }
+	public string Text { get; set; }
+
+	public Slovo(string text)
+	{
+		Text = text;
+	}
+
+	public int CountDigits()
+	{
+		int count = 0;
+		foreach (char c in Text)
+		{
+			if (char.IsDigit(c)) count++;
+		}
+		return count;
+	}
+}
+
+class Program
+{
+	static void Main(string[] args)
+	{
+		Console.Write("Введіть слово: ");
+		string input = Console.ReadLine();
+		Slovo slovo = new Slovo(input);
+		int digitCount = slovo.CountDigits();
+		Console.WriteLine($"Кількість цифр у слові: {digitCount}");
+		Console.WriteLine("Натисніть будь-яку клавішу для завершення...");
+		Console.ReadKey();
+	}
 }
